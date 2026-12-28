@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
+  site: 'https://t-engineer-portfolio.pages.dev',
   devToolbar: { enabled: false },
   vite: {
     server: {

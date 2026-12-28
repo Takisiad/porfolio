@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>T/ENGINEER portfolio</title>
+  <rect width="1200" height="630" fill="#171717"/>
+  <g fill="none" stroke="#F3F0E8" stroke-opacity="0.22">
+    <path d="M72 82H1128M72 550H1128"/>
+    <path d="M72 315H226M974 315H1128"/>
+  </g>
+  <g fill="#F3F0E8" font-family="DejaVu Sans, sans-serif" font-size="17" letter-spacing="1.5">
+    <text x="72" y="59">PERSONAL PORTFOLIO</text>
+    <text x="1128" y="59" text-anchor="end">TEBESSA, ALGERIA</text>
+    <text x="72" y="588">SOFTWARE DEVELOPER</text>
+    <text x="1128" y="588" text-anchor="end">T/ENGINEER</text>
+  </g>
+  <g transform="translate(515 106) scale(.85)">
+    <rect x="8" y="8" width="184" height="184" rx="18" fill="#171717"/>
+    <path fill="#F3F0E8" d="M36 48h92v26H97v78H67V74H36z"/>
+    <path fill="#E85B27" d="M145 48h20l-38 104h-20z"/>
+  </g>
+  <g transform="translate(348 293) scale(.72727)">
+    <path fill="#F3F0E8" d="M10 24h108v34H82v88H46V58H10z"/>
+    <path fill="#E85B27" d="M143 24h22l-41 122h-22z"/>
+    <text x="177" y="144" fill="#F3F0E8" font-family="Oswald, 'Arial Narrow', Impact, sans-serif" font-size="124" font-weight="700" letter-spacing="-3">ENGINEER</text>
+  </g>
+  <text x="600" y="465" text-anchor="middle" fill="#F3F0E8" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="700">SIAD TAKI EDDINE</text>
+  <text x="600" y="506" text-anchor="middle" fill="#F3F0E8" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700">THINK. <tspan fill="#E85B27">ENGINEER.</tspan> BUILD.</text>
+</svg>
