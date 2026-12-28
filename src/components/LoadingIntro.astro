@@ -1,0 +1,73 @@
+---
+const year = new Date().getFullYear();
+---
+
+<div class="loading-intro" data-loading-intro role="group" aria-label="T/ENGINEER introduction">
+  <div class="loading-intro__top">
+    <span>Personal portfolio / {year}</span>
+    <button class="loading-intro__skip" type="button" data-skip-intro>Skip intro</button>
+  </div>
+
+  <div class="loading-intro__stage" aria-hidden="true">
+    <div class="loading-intro__lockup">
+      <svg class="loading-intro__mark" viewBox="0 0 170 170" focusable="false">
+        <path class="loading-intro__mark-t" d="M10 24h108v34H82v88H46V58H10z" />
+        <path class="loading-intro__mark-slash" d="M143 24h22l-41 122h-22z" />
+      </svg>
+      <span class="loading-intro__word">ENGINEER</span>
+    </div>
+
+    <div class="loading-intro__identity">
+      <p class="loading-intro__name">SIAD TAKI EDDINE</p>
+      <p class="loading-intro__slogan">
+        <span>THINK.</span><span>ENGINEER.</span><span>BUILD.</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="loading-intro__bottom" aria-hidden="true">
+    <div class="loading-intro__track"><span></span></div>
+    <div class="loading-intro__caption"><span>T/ENGINEER</span><span>Tebessa, Algeria</span></div>
+  </div>
+</div>
+
+<script>
+  const intro = document.querySelector<HTMLElement>('[data-loading-intro]');
+  const skipButton = intro?.querySelector<HTMLButtonElement>('[data-skip-intro]');
+
+  if (intro) {
+    const root = document.documentElement;
+    const pageElements = Array.from(document.querySelectorAll<HTMLElement>('body > :not([data-loading-intro])'));
+    const previousInert = pageElements.map((element) => element.inert);
+    let timeout = 0;
+
+    const finishIntro = (focusPage = false) => {
+      if (!intro.isConnected) return;
+      window.clearTimeout(timeout);
+      root.classList.remove('intro-active');
+      root.classList.add('portfolio-entered');
+      pageElements.forEach((element, index) => { element.inert = previousInert[index]; });
+      intro.remove();
+      document.removeEventListener('keydown', onKeyDown);
+      if (focusPage) document.querySelector<HTMLElement>('.hero__actions a')?.focus({ preventScroll: true });
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') finishIntro(true);
+    };
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      finishIntro();
+    } else {
+      root.classList.add('intro-active');
+      pageElements.forEach((element) => { element.inert = true; });
+      intro.classList.add('is-visible');
+      skipButton?.addEventListener('click', () => finishIntro(true), { once: true });
+      document.addEventListener('keydown', onKeyDown);
+      intro.addEventListener('animationend', (event) => {
+        if (event.target === intro) finishIntro();
+      });
+      timeout = window.setTimeout(() => finishIntro(), 6500);
+    }
+  }
+</script>

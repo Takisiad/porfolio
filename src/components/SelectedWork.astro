@@ -1,0 +1,103 @@
+---
+import { projects } from '../data/projects';
+import QcmFlow from './QcmFlow.astro';
+---
+
+<section class="section work-section" id="work" aria-labelledby="work-title">
+  <div class="container">
+    <div class="section-heading" data-reveal>
+      <h2 id="work-title">Selected projects</h2>
+    </div>
+
+    <ol class="project-list">
+      {projects.map((project, index) => (
+        <li class="project-row" id={project.id} data-reveal style={`--reveal-index: ${index}`}>
+          <span class="project-row__number" aria-hidden="true">0{index + 1}</span>
+          <div class:list={["project-row__visual", `project-row__visual--${project.id}`]} aria-hidden="true">
+            {project.id === 'qcm-auto-corrector' ? (
+              <img src="/qcm-answer-sheet.svg" alt="" width="640" height="420" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
+            ) : project.id === 'itrip' ? (
+              <img src="/itrip-form-flow.svg" alt="" width="640" height="420" loading="lazy" />
+            ) : (
+              <>
+                <span class="project-visual__index">WEB / INNOEST</span>
+                <strong class="project-visual__wordmark">ALOSRA<br />FOOD</strong>
+                <span class="project-visual__foot">PUBLIC WEBSITE</span>
+              </>
+            )}
+          </div>
+          <article class="project-row__main">
+            <div class="project-row__title-line">
+              <h3>{project.title}</h3>
+              <span class="project-row__status">{project.status}</span>
+            </div>
+            <p>{project.summary}</p>
+            {project.role && <p class="project-row__role"><strong>My contribution:</strong> {project.role}</p>}
+            {project.technologies?.length && (
+              <ul class="tag-list" aria-label={`${project.title} technologies`}>
+                {project.technologies.map((technology) => <li>{technology}</li>)}
+              </ul>
+            )}
+            <div class="project-row__actions">
+              <button class="project-about-trigger" type="button" aria-haspopup="dialog" aria-controls={`project-dialog-${project.id}`} data-open-project={`project-dialog-${project.id}`}>
+                About this project <span aria-hidden="true">+</span>
+              </button>
+              {project.link && <a class="project-row__link" href={project.link.url} target="_blank" rel="noreferrer">{project.link.label} <span aria-hidden="true">↗</span></a>}
+            </div>
+          </article>
+          <dialog class="project-dialog" id={`project-dialog-${project.id}`} aria-labelledby={`project-dialog-title-${project.id}`}>
+            <article class="project-dialog__panel">
+              <header class="project-dialog__header">
+                <div>
+                  <p class="project-dialog__kicker">Project / 0{index + 1}</p>
+                  <h3 id={`project-dialog-title-${project.id}`}>{project.title}</h3>
+                </div>
+                <button class="project-dialog__close" type="button" data-close-project aria-label="Close project details">Close <span aria-hidden="true">×</span></button>
+              </header>
+              <div class="project-dialog__story">
+                <div>
+                  <h4>Context</h4>
+                  <p>{project.story.context}</p>
+                </div>
+                <div>
+                  <h4>My contribution</h4>
+                  <p>{project.story.contribution}</p>
+                </div>
+                {project.story.result && (
+                  <div>
+                    <h4>Result</h4>
+                    <p>{project.story.result}</p>
+                  </div>
+                )}
+              </div>
+              {project.technologies?.length && (
+                <ul class="tag-list project-dialog__tags" aria-label={`${project.title} technologies`}>
+                  {project.technologies.map((technology) => <li>{technology}</li>)}
+                </ul>
+              )}
+              {project.id === 'qcm-auto-corrector' && <QcmFlow />}
+              {project.link && <a class="project-dialog__external" href={project.link.url} target="_blank" rel="noreferrer">{project.link.label}</a>}
+            </article>
+          </dialog>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-open-project]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const dialogId = trigger.dataset.openProject;
+      const dialog = dialogId ? document.getElementById(dialogId) : null;
+      if (dialog instanceof HTMLDialogElement && !dialog.open) dialog.showModal();
+    });
+  });
+
+  document.querySelectorAll<HTMLDialogElement>('.project-dialog').forEach((dialog) => {
+    dialog.querySelector<HTMLButtonElement>('[data-close-project]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  });
+</script>

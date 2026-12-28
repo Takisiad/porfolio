@@ -1,0 +1,28 @@
+---
+const steps = [
+  { number: '01', title: 'Understand', description: 'Start with the problem and the people using the product.' },
+  { number: '02', title: 'Plan', description: 'Break the goal into a clear, workable path.' },
+  { number: '03', title: 'Build', description: 'Turn the plan into useful software.' },
+  { number: '04', title: 'Test', description: 'Check the behaviour, details, and edge cases.' },
+  { number: '05', title: 'Improve', description: 'Use what works and what does not to make the next pass better.' },
+];
+---
+
+<section class="section approach-section" id="approach" aria-labelledby="approach-title">
+  <div class="container">
+    <div class="approach-heading" data-reveal>
+      <h2 id="approach-title">Good work takes<br /><span>a clear process.</span></h2>
+      <p>From understanding the problem to improving the result.</p>
+    </div>
+    <ol class="approach-list" data-flow>
+      {steps.map((step, index) => (
+        <li class="approach-step" data-reveal style={`--reveal-index: ${index}`}>
+          <span class="approach-step__number">{step.number}</span>
+          <h3>{step.title}</h3>
+          <p>{step.description}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="approach-signoff" data-reveal>THINK. <span>ENGINEER.</span> BUILD.</p>
+  </div>
+</section>

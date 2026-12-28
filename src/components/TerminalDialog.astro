@@ -1,0 +1,17 @@
+---
+import Terminal from './Terminal.astro';
+---
+
+<dialog class="terminal-dialog" id="terminal-dialog" aria-labelledby="terminal-dialog-title">
+  <div class="terminal-dialog__top">
+    <h2 id="terminal-dialog-title">Portfolio terminal</h2>
+    <button class="terminal-dialog__close" type="button" data-terminal-close aria-label="Close terminal">Close</button>
+  </div>
+  <div class="terminal-dialog__body">
+    <Terminal />
+  </div>
+</dialog>
+
+<script>
+  import '../scripts/terminal-dialog';
+</script>

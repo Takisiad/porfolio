@@ -1,0 +1,54 @@
+---
+const steps = [
+  { number: '01', title: 'Read the sheet', description: 'The application processes the marked answer sheet with OCR.' },
+  { number: '02', title: 'Compare answers', description: 'Each response is checked against the teacher’s answer key.' },
+  { number: '03', title: 'Calculate the grade', description: 'The matched answers are used to calculate the student’s result.' },
+];
+---
+
+<section class="qcm-flow-section" id="qcm-flow" aria-labelledby="qcm-flow-title">
+  <div class="qcm-flow-section__heading">
+    <h4 id="qcm-flow-title">How the correction works</h4>
+    <p>A simple view of the correction logic behind my final-year project.</p>
+  </div>
+  <div class="qcm-board" data-flow>
+    <figure class="qcm-sheet" aria-labelledby="qcm-sheet-caption" data-reveal>
+      <div class="qcm-sheet__top">
+        <span>ANSWER SHEET</span>
+        <span class="qcm-sheet__registration" aria-hidden="true"></span>
+      </div>
+      <div class="qcm-sheet__body" aria-hidden="true">
+        <div class="qcm-sheet__rail"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="qcm-sheet__questions">
+          {Array.from({ length: 8 }, (_, row) => (
+            <div class="qcm-sheet__row">
+              <span>{String(row + 1).padStart(2, '0')}</span>
+              {['A', 'B', 'C', 'D'].map((answer, col) => (
+                <span class:list={["qcm-sheet__bubble", (row + col) % 5 === 2 && 'qcm-sheet__bubble--filled']}>{answer}</span>
+              ))}
+            </div>
+          ))}
+        </div>
+        <span class="qcm-sheet__scan" aria-hidden="true"></span>
+      </div>
+      <figcaption id="qcm-sheet-caption">Process illustration (not a screenshot of the application)</figcaption>
+    </figure>
+    <ol class="qcm-steps">
+      {steps.map((step, index) => (
+        <li class="qcm-step" data-reveal style={`--reveal-index: ${index}`}>
+          <span class="qcm-step__number">{step.number}</span>
+          <div class="qcm-step__copy">
+            <h5>{step.title}</h5>
+            <p>{step.description}</p>
+          </div>
+          <span class="qcm-step__symbol" aria-hidden="true">{index === 0 ? '>' : index === 1 ? '×' : '='}</span>
+        </li>
+      ))}
+      <li class="qcm-result">
+        <span>OUTPUT</span>
+        <strong>Grade calculated</strong>
+        <span class="qcm-result__mark" aria-hidden="true">✓</span>
+      </li>
+    </ol>
+  </div>
+</section>

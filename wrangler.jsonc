@@ -1,0 +1,14 @@
+{
+  "name": "t-engineer",
+  "compatibility_date": "2026-12-25",
+  "main": "worker/index.js",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "CONTACT_TO": "takieddinesiad25@gmail.com",
+    "CONTACT_FROM": "T/ENGINEER <portfolio@your-domain.example>"
+  }
+}

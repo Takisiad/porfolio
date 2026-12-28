@@ -1,0 +1,31 @@
+---
+import { projects } from '../data/projects';
+
+const projectNames = projects.map((project) => project.title);
+const quickCommands = ['whoami', 'projects', 'project qcm', 'project itrip', 'agency', 'skills', 'contact', 'help'];
+---
+
+<div class="terminal" data-terminal data-projects={JSON.stringify(projectNames)}>
+  <div class="terminal__bar">
+    <div class="terminal__identity"><span aria-hidden="true"></span><code>visitor@t-engineer:~$</code></div>
+    <span class="terminal__mode">Portfolio console</span>
+  </div>
+  <div class="terminal__quick" aria-label="Quick portfolio commands">
+    {quickCommands.map((command) => (
+      <button type="button" data-terminal-command={command}>{command}</button>
+    ))}
+  </div>
+  <div class="terminal__output" data-terminal-output role="log" aria-live="polite" aria-relevant="additions text">
+    <p>Portfolio console ready. Type <code>help</code> or choose a command above.</p>
+  </div>
+  <form class="terminal__form" data-terminal-form>
+    <label class="sr-only" for="terminal-command">Enter a portfolio command</label>
+    <span class="terminal__prompt" aria-hidden="true">visitor@t-engineer:~$</span>
+    <input id="terminal-command" name="command" type="text" autocomplete="off" spellcheck="false" placeholder="type a command..." />
+    <span class="terminal__cursor" aria-hidden="true"></span>
+  </form>
+</div>
+
+<script>
+  import '../scripts/terminal';
+</script>
