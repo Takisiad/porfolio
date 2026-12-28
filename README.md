@@ -22,14 +22,15 @@ Use real portraits and project screenshots only. Do not put private PDFs, creden
 
 ## Contact email
 
-The form posts to the Cloudflare Worker at `/api/contact`. The Worker sends the enquiry to the portfolio Gmail address and requests a fixed confirmation email for the visitor. Replies to the enquiry go to the visitor, and replies to the confirmation go to the portfolio Gmail address.
+The native form posts to the Cloudflare Worker, which forwards the enquiry to the Google Apps Script web app. The script sends one message to the portfolio Gmail address and sets Reply-To to the visitor's address. Visitors can use any email domain. No automatic reply is sent.
 
-Email delivery uses Resend. Create a Resend account and verify a sending domain that you control. Set `CONTACT_FROM` in `wrangler.jsonc` to an address on that domain. Set `CONTACT_TO` to the Gmail address that should receive enquiries. The sender must be on the verified domain.
+To update the existing web app, copy `google-apps-script/Code.gs` into the Apps Script editor, save it and update the existing deployment to a new version. Keep the same web app URL. The Worker defaults to the URL already supplied for this project; `APPS_SCRIPT_URL` can override it. The published site cannot deliver automatically until the new script version is deployed.
 
-Set `RESEND_API_KEY` as a Worker secret in Cloudflare. For local development, copy `.dev.vars.example` to `.dev.vars` and put the key there. Keep the local file out of Git.
+Run `node --test tests/contact.test.mjs` for local tests with simulated delivery. The tests do not send email.
 
-Run `npm run dev` for Astro and `npm run dev:worker` in a second terminal for the local Worker. Local submissions will request real emails from Resend when a key and verified sender are configured.
+## Cloudflare Pages deployment
 
-To deploy after configuring the sender and Cloudflare account, run `npm run deploy`. The script builds Astro and deploys the Worker with the static site. Cloudflare Workers Builds can also use `npm run build` as the build command and `npx wrangler deploy` as the deploy command.
+The public site is hosted at https://t-engineer-portfolio.pages.dev/.
+Run `npm run deploy:pages` to build and publish the site and its contact Worker together.
 
-Resend's free plan has a daily and monthly sending limit. Each completed enquiry can use two emails. The form reports a partial result if the enquiry was accepted but the confirmation could not be sent.
+The Pages project has its own production environment settings. The Worker uses the existing Apps Script web app URL by default. See the contact email section above. Worker settings in the root `wrangler.jsonc` apply to the separate Workers deployment and do not configure Pages. Until the values are set, the contact endpoint returns an unavailable response.

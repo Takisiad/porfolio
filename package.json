@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "dev:worker": "wrangler dev --port 8787",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "deploy:pages": "npm run build && node scripts/deploy-pages.mjs"
   },
   "dependencies": {
     "astro": "^7.5.2"

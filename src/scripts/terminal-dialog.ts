@@ -19,5 +19,8 @@ if (dialog) {
     if (event.target === dialog) dialog.close();
   });
 
-  dialog.addEventListener('close', () => lastTrigger?.focus());
+  dialog.addEventListener('close', () => {
+    if (lastTrigger?.getClientRects().length) lastTrigger.focus();
+    else document.querySelector<HTMLButtonElement>('[data-menu-toggle]')?.focus();
+  });
 }

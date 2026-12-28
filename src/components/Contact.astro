@@ -2,13 +2,12 @@
   <div class="container contact-layout">
     <div data-reveal>
       <h2 id="contact-title">Have a project in mind?</h2>
-      <p class="contact-section__intro">For project and work enquiries, reach me directly by email or phone.</p>
+      <p class="contact-section__intro">For project and work enquiries, send me a message or reach me directly.</p>
       <div class="contact-details">
         <a href="mailto:takieddinesiad25@gmail.com">takieddinesiad25@gmail.com</a>
         <a href="tel:+213780105340">+213 780 105 340</a>
       </div>
     </div>
-
     <div class="contact-form-wrap" data-reveal style="--reveal-index: 1">
       <form class="contact-form" action="/api/contact" method="POST" data-contact-form>
         <label>
@@ -23,7 +22,7 @@
           <span>Message</span>
           <textarea name="message" rows="5" maxlength="5000" required></textarea>
         </label>
-        <button class="button button--light" type="submit">Send message</button>
+        <button class="button button--light" type="submit">Send message <span aria-hidden="true">↗</span></button>
       </form>
       <p class="contact-form__status" role="status" aria-live="polite" data-contact-status></p>
     </div>
@@ -34,15 +33,12 @@
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
   const status = document.querySelector<HTMLElement>('[data-contact-status]');
   const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
-
   const messages: Record<string, string> = {
-    sent: 'Message sent. A confirmation email was requested for your inbox.',
-    partial: 'Your message was sent, but the confirmation email could not be sent.',
+    sent: 'Message sent. Thank you for getting in touch.',
     invalid: 'Please check your name, email and message.',
-    error: 'Sending could not be confirmed. Please try again or email me directly.',
-    unavailable: 'Email sending is not available yet. Please email me directly.',
+    unavailable: 'Message delivery is currently unavailable. Your message has not been sent.',
+    error: 'Sending could not be confirmed. Your message remains in the form.',
   };
-
   const initialState = new URL(window.location.href).searchParams.get('contact');
   if (status && initialState && messages[initialState]) status.textContent = messages[initialState];
 
@@ -52,22 +48,17 @@
       if (button.disabled) return;
       button.disabled = true;
       status.textContent = 'Sending your message…';
-
+      const fields = new FormData(form);
+      const body = new URLSearchParams();
+      for (const [key, value] of fields) {
+        if (typeof value === 'string') body.append(key, value);
+      }
       try {
-        const data = new FormData(form);
-        const body = new URLSearchParams();
-        for (const [key, value] of data) {
-          if (typeof value === 'string') body.append(key, value);
-        }
-        const response = await fetch('/api/contact', {
-          method: 'POST',
-          headers: { Accept: 'application/json' },
-          body,
-        });
+        const response = await fetch('/api/contact', { method: 'POST', headers: { Accept: 'application/json' }, body });
         const result = await response.json() as { state?: string };
         const state = result.state ?? 'error';
         status.textContent = messages[state] ?? messages.error;
-        if (state === 'sent' || state === 'partial') form.reset();
+        if (state === 'sent') form.reset();
       } catch {
         status.textContent = messages.error;
       } finally {
