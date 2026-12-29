@@ -32,9 +32,17 @@ async function contact(request, env) {
       method: 'POST',
       body: new URLSearchParams({ name, email, message }),
       redirect: 'follow',
+      signal: AbortSignal.timeout(15000),
     });
-    if (!response.ok) return respond(request, 503, 'unavailable');
-    const result = await response.json();
+    if (response.status === 401 || response.status === 403) return respond(request, 503, 'unavailable');
+    if (!response.ok) return respond(request, 502, 'error');
+    let result;
+    try {
+      result = await response.json();
+    } catch {
+      // Apps Script may return a sign-in page instead of the deployment response.
+      return respond(request, 503, 'unavailable');
+    }
     if (result.state === 'sent') return respond(request, 200, 'sent');
     if (result.state === 'error') return respond(request, 502, 'error');
     return respond(request, 503, 'unavailable');

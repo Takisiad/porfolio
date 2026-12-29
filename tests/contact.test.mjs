@@ -47,3 +47,26 @@ test('Apps Script sends one enquiry to the owner with the visitor as reply addre
   assert.equal(sent[0].to, 'takieddinesiad25@gmail.com');
   assert.equal(sent[0].replyTo, 'hello@agency.example');
 });
+
+
+test('reports an unavailable Apps Script sign-in page without claiming delivery', async () => {
+  const original = globalThis.fetch;
+  globalThis.fetch = async () => new Response('<html>Sign in</html>', {
+    headers: { 'Content-Type': 'text/html' },
+  });
+  try {
+    const response = await worker.fetch(request(), {});
+    assert.equal(response.status, 503);
+    assert.deepEqual(await response.json(), { state: 'unavailable' });
+  } finally { globalThis.fetch = original; }
+});
+
+test('preserves an unconfirmed state when delivery fails', async () => {
+  const original = globalThis.fetch;
+  globalThis.fetch = async () => { throw new Error('Connection interrupted'); };
+  try {
+    const response = await worker.fetch(request(), {});
+    assert.equal(response.status, 502);
+    assert.deepEqual(await response.json(), { state: 'error' });
+  } finally { globalThis.fetch = original; }
+});

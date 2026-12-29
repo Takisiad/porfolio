@@ -16,7 +16,7 @@ npm run dev
 - `src/data/projects.ts` holds project entries. Add a new project there after its details are verified.
 - `src/styles/global.css` contains the responsive layout, palette, typography, and motion rules.
 
-The contact form posts to the Cloudflare Worker in `worker/index.js`. Email delivery requires the Resend setup described below.
+The contact form posts to the Cloudflare Worker in `worker/index.js`. Email delivery uses the existing Google Apps Script deployment described below.
 
 Use real portraits and project screenshots only. Do not put private PDFs, credentials, or unapproved project material in this repository.
 
@@ -33,4 +33,4 @@ Run `node --test tests/contact.test.mjs` for local tests with simulated delivery
 The public site is hosted at https://t-engineer-portfolio.pages.dev/.
 Run `npm run deploy:pages` to build and publish the site and its contact Worker together.
 
-The Pages project has its own production environment settings. The Worker uses the existing Apps Script web app URL by default. See the contact email section above. Worker settings in the root `wrangler.jsonc` apply to the separate Workers deployment and do not configure Pages. Until the values are set, the contact endpoint returns an unavailable response.
+The Pages project has its own production environment settings. The Worker uses the existing Apps Script web app URL by default. See the contact email section above. Worker settings in the root `wrangler.jsonc` apply to the separate Workers deployment and do not configure Pages. If the Apps Script deployment returns a sign-in page or an unexpected response, the form reports that delivery is unavailable.
