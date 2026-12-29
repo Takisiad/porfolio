@@ -22,7 +22,7 @@ Use real portraits and project screenshots only. Do not put private PDFs, creden
 
 ## Contact email
 
-The native form posts to the Cloudflare Worker, which forwards the enquiry to the Google Apps Script web app. The script sends one message to the portfolio Gmail address and sets Reply-To to the visitor's address. Visitors can use any email domain. No automatic reply is sent.
+The native form posts to the Cloudflare Worker, which forwards the enquiry to the Google Apps Script web app. The script sends the enquiry to the portfolio Gmail address with the visitor as Reply-To. It then sends the visitor a short acknowledgement with the portfolio address as Reply-To. Visitors can use any email domain. Each successful enquiry uses up to two messages from the Apps Script mail quota.
 
 To update the existing web app, copy `google-apps-script/Code.gs` into the Apps Script editor, save it and update the existing deployment to a new version. Keep the same web app URL. The Worker defaults to the URL already supplied for this project; `APPS_SCRIPT_URL` can override it. The published site cannot deliver automatically until the new script version is deployed.
 

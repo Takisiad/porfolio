@@ -34,7 +34,7 @@ test('reports an unavailable deployment without claiming delivery', async () => 
   } finally { globalThis.fetch = original; }
 });
 
-test('Apps Script sends one enquiry to the owner with the visitor as reply address', async () => {
+test('Apps Script delivers the enquiry and acknowledges the visitor', async () => {
   const sent = [];
   const context = vm.createContext({
     MailApp: { sendEmail: (email) => sent.push(email) },
@@ -43,9 +43,13 @@ test('Apps Script sends one enquiry to the owner with the visitor as reply addre
   vm.runInContext(await readFile(new URL('../google-apps-script/Code.gs', import.meta.url), 'utf8'), context);
   const result = JSON.parse(context.doPost({ parameter: { name: 'Agency', email: 'hello@agency.example', message: 'Project enquiry' } }));
   assert.equal(result.state, 'sent');
-  assert.equal(sent.length, 1);
+  assert.equal(result.acknowledged, true);
+  assert.equal(sent.length, 2);
   assert.equal(sent[0].to, 'takieddinesiad25@gmail.com');
   assert.equal(sent[0].replyTo, 'hello@agency.example');
+  assert.equal(sent[1].to, 'hello@agency.example');
+  assert.equal(sent[1].replyTo, 'takieddinesiad25@gmail.com');
+  assert.match(sent[1].body, /Hi Agency/);
 });
 
 
@@ -69,4 +73,21 @@ test('preserves an unconfirmed state when delivery fails', async () => {
     assert.equal(response.status, 502);
     assert.deepEqual(await response.json(), { state: 'error' });
   } finally { globalThis.fetch = original; }
+});
+
+
+test('does not repeat an enquiry when the acknowledgement fails', async () => {
+  const sent = [];
+  const context = vm.createContext({
+    MailApp: { sendEmail: (email) => {
+      if (sent.length) throw new Error('Acknowledgement unavailable');
+      sent.push(email);
+    } },
+    ContentService: { MimeType: { JSON: 'json' }, createTextOutput: (text) => ({ setMimeType: () => text }) },
+  });
+  vm.runInContext(await readFile(new URL('../google-apps-script/Code.gs', import.meta.url), 'utf8'), context);
+  const result = JSON.parse(context.doPost({ parameter: { name: 'Agency', email: 'hello@agency.example', message: 'Project enquiry' } }));
+  assert.equal(result.state, 'sent');
+  assert.equal(result.acknowledged, false);
+  assert.equal(sent.length, 1);
 });
