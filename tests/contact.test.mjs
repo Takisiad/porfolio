@@ -37,6 +37,7 @@ test('reports an unavailable deployment without claiming delivery', async () => 
 test('Apps Script delivers the enquiry and acknowledges the visitor', async () => {
   const sent = [];
   const context = vm.createContext({
+    Utilities: { base64Decode: (value) => Buffer.from(value, 'base64'), newBlob: (bytes, type, name) => ({ bytes, type, name }) },
     MailApp: { sendEmail: (email) => sent.push(email) },
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput: (text) => ({ setMimeType: () => text }) },
   });
@@ -50,6 +51,10 @@ test('Apps Script delivers the enquiry and acknowledges the visitor', async () =
   assert.equal(sent[1].to, 'hello@agency.example');
   assert.equal(sent[1].replyTo, 'takieddinesiad25@gmail.com');
   assert.match(sent[1].body, /Hi Agency/);
+  assert.match(sent[0].htmlBody, /New portfolio enquiry/);
+  assert.match(sent[1].htmlBody, /Message received/);
+  assert.match(sent[1].htmlBody, /cid:brand/);
+  assert.equal(sent[1].inlineImages.brand.type, 'image/png');
 });
 
 
@@ -79,6 +84,7 @@ test('preserves an unconfirmed state when delivery fails', async () => {
 test('does not repeat an enquiry when the acknowledgement fails', async () => {
   const sent = [];
   const context = vm.createContext({
+    Utilities: { base64Decode: (value) => Buffer.from(value, 'base64'), newBlob: (bytes, type, name) => ({ bytes, type, name }) },
     MailApp: { sendEmail: (email) => {
       if (sent.length) throw new Error('Acknowledgement unavailable');
       sent.push(email);
@@ -90,4 +96,18 @@ test('does not repeat an enquiry when the acknowledgement fails', async () => {
   assert.equal(result.state, 'sent');
   assert.equal(result.acknowledged, false);
   assert.equal(sent.length, 1);
+});
+
+
+test('renders visitor details as text in the email design', async () => {
+  const sent = [];
+  const context = vm.createContext({
+    Utilities: { base64Decode: (value) => Buffer.from(value, 'base64'), newBlob: (bytes) => bytes },
+    MailApp: { sendEmail: (email) => sent.push(email) },
+    ContentService: { MimeType: { JSON: 'json' }, createTextOutput: (text) => ({ setMimeType: () => text }) },
+  });
+  vm.runInContext(await readFile(new URL('../google-apps-script/Code.gs', import.meta.url), 'utf8'), context);
+  context.doPost({ parameter: { name: 'A & B', email: 'hello@agency.example', message: '<project>\nNext line' } });
+  assert.match(sent[0].htmlBody, /&lt;project&gt;<br>Next line/);
+  assert.match(sent[1].htmlBody, /Hi A &amp; B/);
 });
