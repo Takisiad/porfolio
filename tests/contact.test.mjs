@@ -53,8 +53,8 @@ test('Apps Script delivers the enquiry and acknowledges the visitor', async () =
   assert.match(sent[1].body, /Hi Agency/);
   assert.match(sent[0].htmlBody, /New portfolio enquiry/);
   assert.match(sent[1].htmlBody, /Message received/);
-  assert.match(sent[1].htmlBody, /cid:brand/);
-  assert.equal(sent[1].inlineImages.brand.type, 'image/png');
+  assert.match(sent[1].htmlBody, /T<span style="color:#e85b27;">\/<\/span>ENGINEER/);
+  assert.equal(sent[1].inlineImages, undefined);
 });
 
 
